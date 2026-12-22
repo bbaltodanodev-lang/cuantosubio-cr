@@ -1,34 +1,5 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  PAYPAL_DONATE_URL,
-  SINPE_PHONE,
-  SITE_NAME,
-} from "@/lib/site";
-
-function getSafePayPalUrl(value: string | null): string {
-  const fallback = "https://www.paypal.me/";
-  const candidate = value?.trim() || fallback;
-  try {
-    const url = new URL(candidate);
-    const isPayPalHost = url.hostname === "paypal.com" || url.hostname.endsWith(".paypal.com") || url.hostname === "paypal.me";
-    return url.protocol === "https:" && isPayPalHost ? url.toString() : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function MethodLogo({ src, alt }: { src: string; alt: string }) {
-  return (
-    <span className="inline-flex h-10 w-16 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white p-1.5">
-      <img src={src} alt={alt} className="max-h-7 max-w-full object-contain" />
-    </span>
-  );
-}
-
-function formatSinpePhone(value: string): string {
-  return value.length === 8 ? `${value.slice(0, 4)} ${value.slice(4)}` : value;
-}
+import { SITE_NAME } from "@/lib/site";
 
 const PROVINCES = [
   { name: "San José", href: "/san-jose" },
@@ -57,21 +28,6 @@ const EXPLORE_LINKS = [
 ];
 
 export function Footer() {
-  const paypalUrl = getSafePayPalUrl(PAYPAL_DONATE_URL);
-  const [showSinpe, setShowSinpe] = useState(false);
-  const [copied, setCopied] = useState<"sinpe" | null>(null);
-
-  const copySupportValue = async (value: string) => {
-    if (typeof navigator === "undefined" || !navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied("sinpe");
-      window.setTimeout(() => setCopied(null), 1800);
-    } catch {
-      /* El portapapeles puede estar bloqueado por el navegador. */
-    }
-  };
-
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -156,75 +112,6 @@ export function Footer() {
             </ul>
           </div>
         </div>
-
-        <section
-          aria-labelledby="support-title"
-          className="mt-10 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 p-5 sm:p-6"
-        >
-          <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700">
-                Apoyo voluntario
-              </p>
-              <h2 id="support-title" className="mt-1 text-xl font-black tracking-tight text-slate-950">
-                ¿Querés apoyar CuántoSubió.cr?
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                CuántoSubió.cr es un proyecto independiente creado para facilitar el acceso y la comparación de precios en Costa Rica. Si esta herramienta te resulta útil y deseas apoyar su mantenimiento, infraestructura y desarrollo, puedes realizar una contribución voluntaria.
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                El acceso a la plataforma no depende de realizar una donación. Las contribuciones son completamente voluntarias.
-              </p>
-            </div>
-
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1" aria-label="Opciones de apoyo">
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 p-3">
-                <MethodLogo src="/img/payment/paypal.svg" alt="Logo de PayPal" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900">PayPal</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">Donación segura mediante PayPal</p>
-                </div>
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Donar mediante PayPal"
-                  className="shrink-0 rounded-xl bg-[#003087] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#001f5c]"
-                >
-                  Donar ↗
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 p-3">
-                <MethodLogo src="/img/payment/sinpe-movil-display.png" alt="Logo de SINPE Móvil" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-slate-900">SINPE Móvil</p>
-                  {showSinpe ? (
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5" aria-live="polite">
-                      <span className="text-[11px] font-semibold text-slate-600">{formatSinpePhone(SINPE_PHONE)}</span>
-                      <button
-                        type="button"
-                        onClick={() => copySupportValue(SINPE_PHONE)}
-                        className="rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-bold text-slate-600 transition-colors hover:border-emerald-300 hover:text-emerald-700"
-                      >
-                        {copied === "sinpe" ? "Copiado" : "Copiar"}
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-                {!showSinpe ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowSinpe(true)}
-                    className="shrink-0 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
-                  >
-                    Mostrar número
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 sm:flex-row">

@@ -1942,8 +1942,6 @@ function getEnv(name) {
 }
 var SITE_NAME = "\xBFCu\xE1nto subi\xF3.cr?";
 var SITE_URL = getEnv("VITE_SITE_URL") ?? getEnv("NEXT_PUBLIC_SITE_URL") ?? "https://www.cuantosubio.cr";
-var PAYPAL_DONATE_URL = getEnv("VITE_PAYPAL_DONATE_URL")?.trim() || getEnv("PAYPAL_DONATE_URL")?.trim() || "https://www.paypal.me/";
-var SINPE_PHONE = getEnv("VITE_SINPE_PHONE")?.replace(/\s+/g, "") || getEnv("SINPE_PHONE")?.replace(/\s+/g, "") || "";
 var DEMO_MODE = getEnv("VITE_DEMO_MODE") === "true" || getEnv("NEXT_PUBLIC_DEMO_MODE") === "true" || getEnv("DEMO_MODE") === "true";
 
 // server/index.ts

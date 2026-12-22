@@ -25,9 +25,6 @@ export const CURRENCY_SYMBOL = "₡";
 export const COUNTRY = "Costa Rica";
 export const COUNTRY_CODE = "CR";
 
-// Apoyo: PayPal solo se muestra como un enlace de donación; no se publica ningún correo personal.
-export const PAYPAL_DONATE_URL = getEnv("VITE_PAYPAL_DONATE_URL")?.trim() || getEnv("PAYPAL_DONATE_URL")?.trim() || "https://www.paypal.me/";
-export const SINPE_PHONE = getEnv("VITE_SINPE_PHONE")?.replace(/\s+/g, "") || getEnv("SINPE_PHONE")?.replace(/\s+/g, "") || "";
 
 export const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Inicio", href: "/" },
